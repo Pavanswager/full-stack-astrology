@@ -1,0 +1,144 @@
+@import "tailwindcss";
+
+/* Keep your existing Tailwind lines at the very top (@tailwind ... or @import "tailwindcss";) */
+
+:root {
+  --ink: #251a45;
+  --ink-2: #3b2c63;
+  --mist: #f1eef8;
+  --gold: #e9a23b;
+  --gold-deep: #a8670f;
+  --teal: #2b7a78;
+  --text: #231b3a;
+  --muted: #6b6384;
+  --line: #e1dbef;
+}
+
+body {
+  margin: 0;
+  font-family: "DM Sans", system-ui, sans-serif;
+  background: var(--mist);
+  color: var(--text);
+}
+
+.font-display { font-family: "Cormorant Garamond", Georgia, serif; }
+
+:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+
+/* Night-sky surface with a few faint stars */
+.sky {
+  background-color: var(--ink);
+  background-image:
+    radial-gradient(1.5px 1.5px at 12% 30%, #fff8 50%, transparent 52%),
+    radial-gradient(1px 1px at 28% 70%, #fff7 50%, transparent 52%),
+    radial-gradient(1.5px 1.5px at 47% 22%, #fff9 50%, transparent 52%),
+    radial-gradient(1px 1px at 63% 78%, #fff7 50%, transparent 52%),
+    radial-gradient(1.5px 1.5px at 82% 35%, #fff8 50%, transparent 52%),
+    radial-gradient(1px 1px at 93% 82%, #fff6 50%, transparent 52%);
+}
+
+.card {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+}
+
+.input {
+  width: 100%;
+  border: 1px solid var(--line);
+  background: #fff;
+  border-radius: 0.75rem;
+  padding: 0.7rem 0.9rem;
+  color: var(--text);
+}
+.input:focus { outline: none; border-color: var(--gold); box-shadow: 0 0 0 3px #e9a23b44; }
+
+.btn-gold {
+  display: inline-block;
+  background: var(--gold);
+  color: #2a1700;
+  font-weight: 600;
+  padding: 0.6rem 1.1rem;
+  border-radius: 0.75rem;
+  border: 0;
+  cursor: pointer;
+  text-align: center;
+  transition: background 0.15s;
+}
+.btn-gold:hover:not(:disabled) { background: #f1b457; }
+.btn-gold:disabled { opacity: 0.55; cursor: not-allowed; }
+
+.btn-ghost {
+  background: transparent;
+  color: inherit;
+  border: 1px solid currentColor;
+  padding: 0.45rem 0.9rem;
+  border-radius: 0.75rem;
+  cursor: pointer;
+}
+
+.chip {
+  display: inline-block;
+  border: 1px solid var(--line);
+  background: #fff;
+  color: var(--ink-2);
+  border-radius: 999px;
+  padding: 0.25rem 0.8rem;
+  font-size: 0.875rem;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
+}
+.chip:hover { border-color: var(--gold); }
+.chip[aria-pressed="true"] { background: var(--ink); color: #fff; border-color: var(--ink); }
+.chip-static { cursor: default; background: #f6f2ff; }
+.chip-static:hover { border-color: var(--line); }
+
+/* Chat bubbles */
+.bubble { max-width: 78%; padding: 0.55rem 0.9rem; border-radius: 1.1rem; white-space: pre-wrap; word-break: break-word; }
+.bubble-mine { align-self: flex-end; background: var(--ink); color: #fff; border-bottom-right-radius: 0.3rem; }
+.bubble-theirs { align-self: flex-start; background: #fff; border: 1px solid var(--line); border-bottom-left-radius: 0.3rem; }
+
+/* Loading skeleton */
+.skeleton {
+  background: linear-gradient(90deg, #e9e4f5 25%, #f6f3fc 50%, #e9e4f5 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s infinite;
+  border-radius: 0.75rem;
+}
+@keyframes shimmer { to { background-position: -200% 0; } }
+
+/* Zodiac wheel (login page) */
+.zodiac-ring {
+  --r: 118px;
+  position: relative;
+  width: 300px;
+  height: 300px;
+  animation: spin 120s linear infinite;
+}
+.zodiac-ring span {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 1.6rem;
+  height: 1.6rem;
+  margin: -0.8rem;
+  display: grid;
+  place-items: center;
+  font-size: 1.5rem;
+  color: var(--gold);
+}
+.zodiac-core {
+  position: absolute;
+  inset: 90px;
+  border: 1px solid #e9a23b88;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 3rem;
+  color: var(--gold);
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .zodiac-ring, .skeleton { animation: none; }
+}
